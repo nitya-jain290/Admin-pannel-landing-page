@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flipr Assignment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>We Build Amazing Projects</h1>
+  <p>Best solutions for your business</p>
+</section>
+
+<!-- OUR PROJECTS -->
+<section>
+  <h2>Our Projects</h2>
+  <div class="grid" id="projects"></div>
+</section>
+
+<!-- HAPPY CLIENTS -->
+<section class="gray">
+  <h2>Happy Clients</h2>
+  <div class="grid" id="clients"></div>
+</section>
+
+<!-- CONTACT -->
+<section>
+  <h2>Contact Us</h2>
+  <form id="contactForm" class="form">
+    <input id="name" placeholder="Full Name" required>
+    <input id="email" placeholder="Email Address" required>
+    <input id="mobile" placeholder="Mobile Number" required>
+    <input id="city" placeholder="City" required>
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="gray">
+  <h2>Newsletter</h2>
+  <form id="newsletterForm" class="form">
+    <input id="newsEmail" placeholder="Enter your email" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 Flipr Assignment</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+<script>
+async function submitContact() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const city = document.getElementById("city").value;
+
+    const response = await fetch("http://127.0.0.1:5000/contact", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name,
+            email,
+            phone,
+            city
+        })
+    });
+
+    const result = await response.json();
+    alert(result.message);
+}
+</script>
+
